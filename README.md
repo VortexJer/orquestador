@@ -12,6 +12,9 @@
 
 > **In English:** an agentic terminal that classifies each task, picks a skill and a model for it, and fails over across 24 LLM providers, many with a free tier. The interface is in Spanish.
 
+<p align="center"><img src="docs/demo.webp" alt="Ocho tareas distintas y el especialista que recibe cada una"></p>
+<p align="center"><sub>Las decisiones son las que toma de verdad su clasificador con esas ocho frases.</sub></p>
+
 Le escribes lo que quieres. Decide si es cosa de Python, de SQL, de un Word o de una web, carga las instrucciones de ese especialista, elige un modelo y se pone a trabajar en tu carpeta.
 
 <p align="center"><img src="docs/screenshot.png" width="820" alt="orquestador reconoce una tarea de Python, elige el especialista y crea el archivo"></p>
@@ -65,6 +68,13 @@ Si usas [NovaChat](https://github.com/VortexJer/NovaChat-AI), `orquestador --acc
 - Lee y trabaja en la carpeta que elijas con `--workspace`. Para guardar fuera de ella te pregunta aparte, y nunca escribe en las carpetas del sistema.
 - Pide confirmación antes de escribir, ejecutar o instalar paquetes. Con `--yes` no pregunta nada, tampoco para guardar fuera: úsalo con cuidado.
 - Tus tareas y los archivos que lea se envían al proveedor del modelo que las resuelva.
+
+## Si algo falla
+
+- **No arranca o no encuentra modelos.** `orquestador --doctor` dice qué falta. Casi siempre es una clave: `orquestador --config`.
+- **Ha elegido mal al especialista.** Dilo tú: `orquestador --skill go-specialist "…"`.
+- **No te gusta lo que ha hecho.** `--diff` para verlo y `--undo` para deshacerlo.
+- **Va lento o se corta.** Los planes gratuitos tienen límites por minuto. Con claves de dos o tres proveedores, salta de uno a otro.
 
 ## Estado
 

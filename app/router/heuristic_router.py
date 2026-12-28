@@ -39,7 +39,7 @@ _DOMAIN_PATTERNS: list[tuple[Domain, re.Pattern]] = [
         r"\b(vulnerab\w*|cve-|sql injection|inyecci[oó]n sql|xss|sanitiz\w*|"
         r"secreto expuesto|hardcoded password|path traversal|csrf)\b", re.I)),
     ("iac", re.compile(
-        r"\b(terraform|\.tf\b|resource\s+\"|provider\s+\"|helm chart|kubernetes yaml|k8s manifest)\b", re.I)),
+        r"\b(terraform|\.tf\b|resource\s+\"|provider\s+\"|helm chart|kubernetes yaml|k8s manifest|dockerfile|docker[- ]compose|ci/cd|pipeline (de|para) despl\w+)\b", re.I)),
     # El nombre del lenguaje a secas ("en Rust", "una clase Kotlin") es una
     # señal de dominio tan fuerte como cualquier keyword de sintaxis, y es
     # como pide ayuda la mayoria de la gente ("tengo un problema en Rust"),
@@ -51,7 +51,7 @@ _DOMAIN_PATTERNS: list[tuple[Domain, re.Pattern]] = [
     # \b pegado a puntuacion en ambos lados nunca matchea ahi.
     # "golang" (no "go" a secas: "go" es una palabra corta que aparece
     # dentro de frases en ingles y en falsos amigos; "golang" es inequivoco).
-    ("go", re.compile(r"\b(package main|goroutine|go\.mod|:=\s|golang)\b|\bfunc\s+\w+\(", re.I)),
+    ("go", re.compile(r"\b(package main|goroutines?|go\.mod|:=\s|golang)\b|\bfunc\s+\w+\(", re.I)),
     # "c++" y "c#" van fuera del grupo \b...\b porque terminan en un caracter
     # no-alfanumerico (+/#): un \b de cierre pegado a puntuacion no se afirma.
     ("cpp", re.compile(r"\b(#include|nullptr|std::\w+|unique_ptr|shared_ptr|\.cpp\b|\.hpp\b)\b|\bc\+\+", re.I)),
