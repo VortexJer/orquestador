@@ -15,6 +15,20 @@ import re
 from app.config import get_enabled_specialists, get_specialist
 from app.schemas import Constraints, Domain, EffortLevel, GenerateRequest, RoutingDecision
 
+# Experiencias visuales que se ven en el navegador (paginas interactivas,
+# simulaciones, juegos pequeños), aunque no se diga "web".
+_VISUAL_WEB = (
+    r"\bhtml\s+(interactiv|animad|visual)\w*|"
+    r"\bsimulaci[oó]n\s+(visual|interactiva)\b(?!.*\b(python|pygame|matplotlib|unity|godot)\b)|"
+    r"\b(juego|animaci[oó]n|visualizaci[oó]n)\b.*\ben\s+una\s+p[aá]gina\b"
+)
+_VISUAL_WEB_RE = re.compile(_VISUAL_WEB, re.I)
+
+
+def is_visual_web(task: str) -> bool:
+    return bool(_VISUAL_WEB_RE.search(task))
+
+
 # Orden de prioridad: si varias reglas matchean, gana la primera de la lista.
 # Seguridad va primero porque un patron de codigo con riesgo de seguridad
 # debe tratarse como tal aunque tambien sea python/sql valido (ver
@@ -69,7 +83,8 @@ _DOMAIN_PATTERNS: list[tuple[Domain, re.Pattern]] = [
     # matcheaba nada de esto y caia en python por default.
     ("web", re.compile(
         r"\b(sitio web|p[aá]gina web|landing page|responsive|maquetado|diseño web|\.html\b|\.css\b)\b|"
-        r"\b(haz\w*|crea\w*|arma\w*|prepara\w*|necesit\w*|quier\w*|dame)\s+(hacer\s+)?una\s+web\b", re.I)),
+        r"\b(haz\w*|crea\w*|arma\w*|prepara\w*|necesit\w*|quier\w*|dame)\s+(hacer\s+)?una\s+web\b|"
+        + _VISUAL_WEB, re.I)),
     # \bsql\b no matchea dentro de "mysql"/"postgresql" (la frontera cae mal),
     # asi que nombrar el lenguaje no dispara con esos motores por accidente.
     ("sql", re.compile(r"\b(select\s+.+from|insert into|create table|update\s+\w+\s+set|left join|sql)\b", re.I)),

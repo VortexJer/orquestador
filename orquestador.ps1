@@ -59,7 +59,7 @@ archivo fuera de este repo):
 
     notepad $PROFILE
     # agregar esta linea (ajustando la ruta si moviste el repo):
-    function orquestador { & "C:\Users\Joaquin ERE\Desktop\orquestador-modelos\orquestador.ps1" @args }
+    function orquestador { & "C:\ruta\a\orquestador\orquestador.ps1" @args }
 
 Guardar, cerrar, y abrir una terminal nueva - a partir de ahi "orquestador"
 funciona como cualquier otro comando.

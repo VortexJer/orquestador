@@ -33,6 +33,7 @@ from app.config import get_specialist
 from app.router.heuristic_router import (
     DOMAIN_TO_SPECIALIST_HINT,
     classify_domain,
+    is_visual_web,
     match_domain_or_none,
 )
 from app.schemas import Domain
@@ -48,6 +49,11 @@ DEFAULT_MODEL = DEFAULT_TIER
 
 FALLBACK_SPECIALIST = "python-specialist"
 
+# En la GPU propia el generalista comparte pesos con el router para no
+# recargar VRAM. Aqui no hay VRAM que ahorrar, y el modelo del router es
+# demasiado pequeño para redactar.
+_TIER_PROPIO = {"generalist-tiny": "escalation-30b"}
+
 
 def model_for_specialist(specialist_name: str) -> str:
     """Devuelve el TIER del especialista, no un modelo concreto - la
@@ -55,7 +61,7 @@ def model_for_specialist(specialist_name: str) -> str:
     `base_model_ref` que no tenga escalera cae al tier por defecto en vez
     de propagarse como un tier inexistente (que reventaria en chat())."""
     spec_cfg = get_specialist(specialist_name)
-    tier = spec_cfg.get("base_model_ref", DEFAULT_TIER)
+    tier = _TIER_PROPIO.get(specialist_name) or spec_cfg.get("base_model_ref", DEFAULT_TIER)
     return tier if tier in CHAIN_BY_TIER else DEFAULT_TIER
 
 
@@ -515,6 +521,9 @@ def auto_route_llm(
     llamada extra al proveedor (tokens + latencia, centavos de fraccion
     de centavo) por tarea - la MISMA que decide el dominio, asi que
     detectar la charla aqui no cuesta nada extra."""
+    if is_visual_web(task):
+        # El modelo pequeño confunde "HTML interactivo" con codigo suelto.
+        return auto_route(task, language_hint)
     domain = llm_classify_domain(client, task, language_hint, current_specialist, last_task)
     if domain is None or domain == CHARLA:
         return domain

@@ -15,3 +15,5 @@ playwright==1.49.1
 google-maps-scraper==0.1.2
 ruff==0.8.4
 mypy==1.13.0
+rich==13.9.4              # interfaz de la terminal (groq_agent/ui.py)
+prompt_toolkit==3.0.53    # menus con flechas de la terminal
